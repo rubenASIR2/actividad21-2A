@@ -24,7 +24,7 @@ title: "Administración de servidores web"
 description: "Prácticas sobre Apache, Nginx, Docker y despliegue de aplicaciones"
 author: "Rubén Marcos Cuadrado"
 url: "https://main.d1frtlplqiypo5.amplifyapp.com/"
-baseurl: "/actividad21-2A"
+baseurl: ""
 github:
   url: "https://main.d1frtlplqiypo5.amplifyapp.com/"
 exclude:
