@@ -42,4 +42,6 @@ como proxy inverso.
 Ambos servidores son alternativas válidas.
 La elección depende de las necesidades del proyecto,
 la configuración y el tipo de servicio que se quiera desplegar.
+
+![apachefrenteanginx](/actividad21-2A/assets/img/nginx-apache.png)
 ```
