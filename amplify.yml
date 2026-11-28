@@ -4,12 +4,12 @@ frontend:
     preBuild:
       commands:
         - ruby -v
-        - gem install bundler -v $(tail -n 1 Gemfile.lock | xargs)
+        - gem install bundler
         - bundle config set path 'vendor/bundle'
         - bundle install
     build:
       commands:
-        - JEKYLL_ENV=production bundle exec jekyll build --config _config.yml,_config.aws.yml
+        - JEKYLL_ENV=production bundle exec jekyll build
   artifacts:
     baseDirectory: _site
     files:
