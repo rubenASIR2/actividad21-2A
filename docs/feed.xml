@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://rubenasir2.github.io/actividad21-2A/feed.xml" rel="self" type="application/atom+xml" /><link href="https://rubenasir2.github.io/actividad21-2A/" rel="alternate" type="text/html" /><updated>2026-11-28T17:18:45+00:00</updated><id>https://rubenasir2.github.io/actividad21-2A/feed.xml</id><title type="html">Administración de servidores web</title><subtitle>Prácticas sobre Apache, Nginx, Docker y despliegue de aplicaciones</subtitle><author><name>Rubén Marcos Cuadrado</name></author><entry><title type="html">Mi primer contenedor Docker</title><link href="https://rubenasir2.github.io/actividad21-2A/mi-primer-contenedor-docker" rel="alternate" type="text/html" title="Mi primer contenedor Docker" /><published>2026-10-15T00:00:00+00:00</published><updated>2026-10-15T00:00:00+00:00</updated><id>https://rubenasir2.github.io/actividad21-2A/mi-primer-contenedor-docker</id><content type="html" xml:base="https://rubenasir2.github.io/actividad21-2A/mi-primer-contenedor-docker"><![CDATA[<h1 id="mi-primer-contenedor-docker">Mi primer contenedor Docker</h1>
+
+<p>En esta práctica he realizado un primer despliegue de un servidor
+web Nginx utilizando Docker.</p>
+
+<p>Los contenedores permiten ejecutar aplicaciones de forma aislada
+sin tener que instalar directamente todos sus componentes
+en el sistema anfitrión.</p>
+
+<h2 id="arrancar-el-contenedor">Arrancar el contenedor</h2>
+
+<p>Utilizo la imagen oficial de Nginx mediante el siguiente comando:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker run <span class="nt">-d</span> <span class="nt">--name</span> web <span class="nt">-p</span> 8080:80 nginx
+</code></pre></div></div>
+
+<p>El comando ejecuta Nginx en segundo plano, asigna el nombre
+web al contenedor y publica el puerto 80 del contenedor
+en el puerto 8080 del equipo anfitrión.</p>
+
+<h2 id="comprobar-el-contenedor">Comprobar el contenedor</h2>
+
+<p>Compruebo que está en funcionamiento:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker ps
+</code></pre></div></div>
+
+<h2 id="comprobar-el-servidor-web">Comprobar el servidor web</h2>
+
+<p>Realizo una petición HTTP:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-I</span> http://localhost:8080
+</code></pre></div></div>
+
+<p>También puedo abrir desde el navegador:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>http://localhost:8080
+</code></pre></div></div>
+
+<p>Si todo funciona correctamente, aparece la página
+de bienvenida de Nginx.</p>
+
+<h2 id="conclusión">Conclusión</h2>
+
+<p>Con esta práctica he realizado mi primer despliegue
+de un servidor web utilizando Docker y he comprobado
+el funcionamiento de la publicación de puertos.</p>
+
+<p><img src="/actividad21-2A/assets/img/docker.jpg" alt="docker" />
+```</p>]]></content><author><name>Rubén Marcos Cuadrado Ugbomah</name></author><category term="Contenedores" /><category term="Docker" /><category term="Nginx" /><category term="Linux" /><summary type="html"><![CDATA[Mi primer contenedor Docker]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rubenasir2.github.io/actividad21-2A/docker-nginx.jpg" /><media:content medium="image" url="https://rubenasir2.github.io/actividad21-2A/docker-nginx.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Apache frente a Nginx</title><link href="https://rubenasir2.github.io/actividad21-2A/apache-frente-a-nginx" rel="alternate" type="text/html" title="Apache frente a Nginx" /><published>2026-10-08T00:00:00+00:00</published><updated>2026-10-08T00:00:00+00:00</updated><id>https://rubenasir2.github.io/actividad21-2A/apache-frente-a-nginx</id><content type="html" xml:base="https://rubenasir2.github.io/actividad21-2A/apache-frente-a-nginx"><![CDATA[<h1 id="apache-frente-a-nginx">Apache frente a Nginx</h1>
+
+<p>En esta práctica he realizado una comparación entre Apache
+y Nginx, dos de los servidores web más utilizados en Linux.</p>
+
+<p>Ambos permiten servir contenido web, pero presentan diferencias
+en su arquitectura y en la gestión de las conexiones.</p>
+
+<h2 id="comparativa">Comparativa</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Característica</th>
+      <th>Apache</th>
+      <th>Nginx</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Modelo</td>
+      <td>Procesos e hilos mediante MPM</td>
+      <td>Arquitectura basada en eventos</td>
+    </tr>
+    <tr>
+      <td>Configuración</td>
+      <td>Permite utilizar <code class="language-plaintext highlighter-rouge">.htaccess</code></td>
+      <td>Configuración centralizada</td>
+    </tr>
+    <tr>
+      <td>Contenido estático</td>
+      <td>Buen rendimiento</td>
+      <td>Muy eficiente</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="apache">Apache</h2>
+
+<p>Apache permite utilizar módulos y archivos <code class="language-plaintext highlighter-rouge">.htaccess</code>
+para establecer determinadas reglas de configuración
+por directorio, siempre que esté permitido.</p>
+
+<h2 id="nginx">Nginx</h2>
+
+<p>Nginx utiliza una arquitectura basada en eventos que permite
+gestionar un gran número de conexiones concurrentes.</p>
+
+<p>También se utiliza habitualmente como servidor web y
+como proxy inverso.</p>
+
+<h2 id="conclusión">Conclusión</h2>
+
+<p>Ambos servidores son alternativas válidas.
+La elección depende de las necesidades del proyecto,
+la configuración y el tipo de servicio que se quiera desplegar.</p>
+
+<p><img src="/actividad21-2A/assets/img/nginx-apache.png" alt="apachefrenteanginx" />
+```</p>]]></content><author><name>Rubén Marcos Cuadrado Ugbomah</name></author><category term="Servidores web" /><category term="Apache" /><category term="Nginx" /><category term="Linux" /><summary type="html"><![CDATA[Apache frente a Nginx]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rubenasir2.github.io/actividad21-2A/apache-nginx.jpg" /><media:content medium="image" url="https://rubenasir2.github.io/actividad21-2A/apache-nginx.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Instalar Apache en Ubuntu Server</title><link href="https://rubenasir2.github.io/actividad21-2A/instalar-apache-ubuntu-server" rel="alternate" type="text/html" title="Instalar Apache en Ubuntu Server" /><published>2026-10-01T00:00:00+00:00</published><updated>2026-10-01T00:00:00+00:00</updated><id>https://rubenasir2.github.io/actividad21-2A/instalar-apache-ubuntu-server</id><content type="html" xml:base="https://rubenasir2.github.io/actividad21-2A/instalar-apache-ubuntu-server"><![CDATA[<h1 id="instalar-apache-en-ubuntu-server">Instalar Apache en Ubuntu Server</h1>
+
+<p>En esta práctica he trabajado con la instalación y configuración
+inicial del servidor web Apache en Ubuntu Server.</p>
+
+<p>Apache permite servir páginas y aplicaciones web mediante
+el protocolo HTTP.</p>
+
+<h2 id="instalación">Instalación</h2>
+
+<p>Actualizo los repositorios e instalo el servicio:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>apt update
+<span class="nb">sudo </span>apt <span class="nb">install </span>apache2
+</code></pre></div></div>
+
+<h2 id="iniciar-el-servicio">Iniciar el servicio</h2>
+
+<p>Habilito Apache para que arranque automáticamente
+y lo inicio en el sistema:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>systemctl <span class="nb">enable</span> <span class="nt">--now</span> apache2
+</code></pre></div></div>
+
+<h2 id="comprobación">Comprobación</h2>
+
+<p>Compruebo el estado del servicio:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>systemctl status apache2
+</code></pre></div></div>
+
+<p>También realizo una petición HTTP:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-I</span> http://localhost
+</code></pre></div></div>
+
+<h2 id="conclusión">Conclusión</h2>
+
+<p>Con esta práctica he aprendido a instalar y administrar
+un servidor web Apache en Ubuntu Server y a comprobar
+su funcionamiento mediante comandos de Linux.</p>
+
+<p><img src="/actividad21-2A/assets/img/apache.jpg" alt="apacheubuntuserver" /></p>]]></content><author><name>NOMBRE APELLIDOS</name></author><category term="Servidores web" /><category term="Linux" /><category term="Apache" /><category term="Ubuntu" /><summary type="html"><![CDATA[Instalar Apache en Ubuntu Server]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rubenasir2.github.io/actividad21-2A/apache-ubuntu.jpg" /><media:content medium="image" url="https://rubenasir2.github.io/actividad21-2A/apache-ubuntu.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>

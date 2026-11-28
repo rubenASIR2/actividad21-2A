@@ -1,0 +1,235 @@
+<!doctype html>
+<html>
+  <head>
+  <title>
+    
+      Mi primer contenedor Docker | Administración de servidores web
+    
+  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://rubenasir2.github.io/actividad21-2A/assets/css/main.css">
+  <link rel="stylesheet" href="https://rubenasir2.github.io/actividad21-2A/assets/css/syntax.css">
+  <!-- Use Atom -->
+  <link type="application/atom+xml" rel="alternate" href="https://rubenasir2.github.io/actividad21-2A/feed.xml" title="Administración de servidores web" />
+  <!-- Use RSS-2.0 -->
+  <!--<link href="https://rubenasir2.github.io/actividad21-2A/rss-feed.xml" type="application/rss+xml" rel="alternate" title="Administración de servidores web | Prácticas sobre Apache, Nginx, Docker y despliegue de aplicaciones"/>
+  //-->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=PT+Serif:400,400italic,700%7CPT+Sans:400">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quattrocento+Sans">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script type="text/javascript" async
+    src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML">
+    MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']]
+        }
+      });
+  </script>
+  <!-- Google Analytics -->
+  <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', '', 'auto');
+  ga('send', 'pageview');
+</script>
+
+  <!-- Use Jekyll SEO plugin -->
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Mi primer contenedor Docker | Administración de servidores web</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Mi primer contenedor Docker" />
+<meta name="author" content="Rubén Marcos Cuadrado Ugbomah" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Mi primer contenedor Docker" />
+<meta name="twitter:description" property="og:description" content="Mi primer contenedor Docker" />
+<link rel="canonical" href="https://rubenasir2.github.io/actividad21-2A/mi-primer-contenedor-docker" />
+<meta property="og:url" content="https://rubenasir2.github.io/actividad21-2A/mi-primer-contenedor-docker" />
+<meta property="og:site_name" content="Administración de servidores web" />
+<meta property="og:image" content="https://rubenasir2.github.io/actividad21-2A/docker-nginx.jpg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-10-15T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-10-15T00:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://rubenasir2.github.io/actividad21-2A/docker-nginx.jpg" />
+<meta name="twitter:title" content="Mi primer contenedor Docker" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Rubén Marcos Cuadrado Ugbomah"},"dateModified":"2026-10-15T00:00:00+00:00","datePublished":"2026-10-15T00:00:00+00:00","description":"Mi primer contenedor Docker","headline":"Mi primer contenedor Docker","image":"https://rubenasir2.github.io/actividad21-2A/docker-nginx.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://rubenasir2.github.io/actividad21-2A/mi-primer-contenedor-docker"},"url":"https://rubenasir2.github.io/actividad21-2A/mi-primer-contenedor-docker"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+
+  <body>
+    <div class="container">
+      <header class="header">
+  <h3 class="header-title">
+    <a href="https://rubenasir2.github.io/actividad21-2A/">Administración de servidores web</a>
+    <small class="header-subtitle">Prácticas sobre Apache, Nginx, Docker y despliegue de aplicaciones</small>
+    <div class="menu">
+  <nav class="menu-content">
+    
+      <a href="https://rubenasir2.github.io/actividad21-2A/about.html">Sobre mí</a>
+    
+      <a href="https://rubenasir2.github.io/actividad21-2A/writing.html">Publicaciones</a>
+    
+      <a href="https://rubenasir2.github.io/actividad21-2A/servidores.html">Servidores y contenedores</a>
+    
+  </nav>
+  <nav class="social-icons">
+    
+  </nav>
+</div>
+
+  </h3>
+</header>
+
+      <div class="content-container">
+        <h1>
+  Mi primer contenedor Docker
+</h1>
+
+  <img src="https://rubenasir2.github.io/actividad21-2A/assets/img/docker-nginx.jpg">
+
+<article>
+  <h1 id="mi-primer-contenedor-docker">Mi primer contenedor Docker</h1>
+
+<p>En esta práctica he realizado un primer despliegue de un servidor
+web Nginx utilizando Docker.</p>
+
+<p>Los contenedores permiten ejecutar aplicaciones de forma aislada
+sin tener que instalar directamente todos sus componentes
+en el sistema anfitrión.</p>
+
+<h2 id="arrancar-el-contenedor">Arrancar el contenedor</h2>
+
+<p>Utilizo la imagen oficial de Nginx mediante el siguiente comando:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker run <span class="nt">-d</span> <span class="nt">--name</span> web <span class="nt">-p</span> 8080:80 nginx
+</code></pre></div></div>
+
+<p>El comando ejecuta Nginx en segundo plano, asigna el nombre
+web al contenedor y publica el puerto 80 del contenedor
+en el puerto 8080 del equipo anfitrión.</p>
+
+<h2 id="comprobar-el-contenedor">Comprobar el contenedor</h2>
+
+<p>Compruebo que está en funcionamiento:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker ps
+</code></pre></div></div>
+
+<h2 id="comprobar-el-servidor-web">Comprobar el servidor web</h2>
+
+<p>Realizo una petición HTTP:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-I</span> http://localhost:8080
+</code></pre></div></div>
+
+<p>También puedo abrir desde el navegador:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>http://localhost:8080
+</code></pre></div></div>
+
+<p>Si todo funciona correctamente, aparece la página
+de bienvenida de Nginx.</p>
+
+<h2 id="conclusión">Conclusión</h2>
+
+<p>Con esta práctica he realizado mi primer despliegue
+de un servidor web utilizando Docker y he comprobado
+el funcionamiento de la publicación de puertos.</p>
+
+<p><img src="/actividad21-2A/assets/img/docker.jpg" alt="docker" />
+```</p>
+
+</article>
+
+  <span class="post-date">
+  Publicado el
+  
+  October
+  15th,
+  2026
+  by
+  
+    Rubén Marcos Cuadrado Ugbomah
+  
+</span>
+
+
+
+  <div class="post-date">Comparte esta publicacion</div>
+<div class="sharing-icons">
+  <a href="https://twitter.com/intent/tweet?text=Mi primer contenedor Docker&amp;url=https://rubenasir2.github.io/actividad21-2A/mi-primer-contenedor-docker" target="_blank"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https://rubenasir2.github.io/actividad21-2A/mi-primer-contenedor-docker&amp;title=Mi primer contenedor Docker" target="_blank"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+</div>
+
+
+
+  <div class="related">
+  <h1 >También te puede interesar:</h1>
+  
+  <ul class="related-posts">
+    
+      
+        
+        
+      
+    
+      
+        
+        
+      
+        
+          <li>
+            <h3>
+              <a href="https://rubenasir2.github.io/actividad21-2A/apache-frente-a-nginx">
+                Apache frente a Nginx
+                <!--<img src="https://rubenasir2.github.io/actividad21-2A/images/">-->
+                <!--<small>October 8, 2026</small>-->
+              </a>
+            </h3>
+          </li>
+          
+        
+      
+    
+      
+        
+        
+      
+        
+        
+      
+        
+          <li>
+            <h3>
+              <a href="https://rubenasir2.github.io/actividad21-2A/instalar-apache-ubuntu-server">
+                Instalar Apache en Ubuntu Server
+                <!--<img src="https://rubenasir2.github.io/actividad21-2A/images/">-->
+                <!--<small>October 1, 2026</small>-->
+              </a>
+            </h3>
+          </li>
+          
+        
+      
+    
+  </ul>
+</div>
+
+
+
+
+      </div>
+      <footer class="footer">
+  
+  <div class="footer-description"><a href="https://rubenasir2.github.io/actividad21-2A/">Administración de servidores web | Prácticas sobre Apache, Nginx, Docker y despliegue de aplicaciones by Rubén Marcos Cuadrado</a></div>
+</footer>
+
+    </div>
+  </body>
+</html>

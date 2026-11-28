@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+	<channel>
+		<title>Administración de servidores web</title>
+		<description>Prácticas sobre Apache, Nginx, Docker y despliegue de aplicaciones</description>
+		<link>https://rubenasir2.github.io/actividad21-2A</link>
+		<atom:link href="https://rubenasir2.github.io/actividad21-2A/rss-feed.xml" rel="self" type="application/rss+xml" />
+		
+			<item>
+				<title>Mi primer contenedor Docker</title>
+				
+					<dc:creator>Rubén Marcos Cuadrado Ugbomah</dc:creator>
+				
+				
+					<description>&lt;h1 id=&quot;mi-primer-contenedor-docker&quot;&gt;Mi primer contenedor Docker&lt;/h1&gt;
+</description>
+				
+				<pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+				<link>https://rubenasir2.github.io/mi-primer-contenedor-docker</link>
+				<guid isPermaLink="true">https://rubenasir2.github.io/mi-primer-contenedor-docker</guid>
+			</item>
+		
+			<item>
+				<title>Apache frente a Nginx</title>
+				
+					<dc:creator>Rubén Marcos Cuadrado Ugbomah</dc:creator>
+				
+				
+					<description>&lt;h1 id=&quot;apache-frente-a-nginx&quot;&gt;Apache frente a Nginx&lt;/h1&gt;
+</description>
+				
+				<pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
+				<link>https://rubenasir2.github.io/apache-frente-a-nginx</link>
+				<guid isPermaLink="true">https://rubenasir2.github.io/apache-frente-a-nginx</guid>
+			</item>
+		
+			<item>
+				<title>Instalar Apache en Ubuntu Server</title>
+				
+					<dc:creator>NOMBRE APELLIDOS</dc:creator>
+				
+				
+					<description>&lt;h1 id=&quot;instalar-apache-en-ubuntu-server&quot;&gt;Instalar Apache en Ubuntu Server&lt;/h1&gt;
+</description>
+				
+				<pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
+				<link>https://rubenasir2.github.io/instalar-apache-ubuntu-server</link>
+				<guid isPermaLink="true">https://rubenasir2.github.io/instalar-apache-ubuntu-server</guid>
+			</item>
+		
+	</channel>
+</rss>
