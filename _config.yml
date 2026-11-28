@@ -27,6 +27,8 @@ url: "https://rubenasir2.github.io"
 baseurl: "/actividad21-2A"
 github:
   url: "https://rubenasir2.github.io/actividad21-2A"
+exclude:
+  - vendor/
 
 # RSS 2.0 can be used instead of Atom by uncommenting following two lines
 #feed:
