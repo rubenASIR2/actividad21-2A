@@ -1,19 +1,30 @@
 ---
 layout: page
-title: Welcome to Lagrange!
-permalink: /about
+title: Sobre mí
+permalink: /about.html
 ---
 
-Lagrange is a minimalist Jekyll theme. The purpose of this theme is to provide a simple, clean, content-focused blogging platform for your personal site or blog. Below you can find everything you need to get started.
+# Sobre mí
 
-### Getting Started
+Soy estudiante de segundo curso de Administración de Sistemas
+Informáticos en Red (ASIR), después de haber completado el ciclo
+de Sistemas Microinformáticos y Redes (SMR).
 
-[Getting Started]({{ site.github.url }}{% post_url 2015-10-10-getting-started %}): getting started with installing Lagrange, whether you are completely new to using Jekyll, or simply just migrating to a new Jekyll theme.
+En este blog documento las prácticas que realizo durante
+mi formación, principalmente sobre administración de
+servidores web, contenedores y despliegue de aplicaciones.
 
-### Example Content
+## Tecnologías con las que trabajo
 
-[Text and Formatting]({{ site.github.url }}{% post_url 2014-01-01-text-formatting-examples %})
+- Linux y Ubuntu Server.
+- Apache.
+- Nginx.
+- Docker.
+- Git y GitHub.
 
-### Questions?
+El objetivo es recopilar los procedimientos realizados,
+documentar las configuraciones y disponer de una referencia
+de los conocimientos adquiridos durante el ciclo. 
 
-This theme is completely free and open source software. You may use it however you want, as it is distributed under the [MIT License](http://choosealicense.com/licenses/mit/). If you are having any problems, any questions or suggestions, feel free to [tweet at me](https://twitter.com/intent/tweet?text=My%question%about%Lagrange%is:%&amp;via=paululele), or [file a GitHub issue](https://github.com/lenpaul/lagrange/issues/new).
+![servidores](/actividad21-2A/assets/img/servidoresweb.jpg)
+
