@@ -20,10 +20,17 @@ permalink:           /:title
 plugins:             [jekyll-paginate, jekyll-sitemap, jekyll-feed, jekyll-seo-tag]
 
 # Customise atom feed settings (this is where Jekyll-Feed gets configuration information)
-title:		           'Lagrange'
-description:	       'a minimalist Jekyll theme'
-author:              'Paul Le'
+title: "Administración de servidores web"
+description: "Prácticas sobre Apache, Nginx, Docker y despliegue de aplicaciones"
+author: "Rubén Marcos Cuadrado"
+url: "https://rubenasir2.github.io"
+baseurl: "/actividad21-2A"
+github:
+  url: "https://rubenasir2.github.io/actividad21-2A"
 
 # RSS 2.0 can be used instead of Atom by uncommenting following two lines
 #feed:
 #  path: rss-feed.xml
+
+
+
